@@ -1,0 +1,2 @@
+MODE: SPECIFICATION
+The specification is the whole job. Go through it sentence by sentence. Something it asks for that is missing or different is a defect. Something it does not ask for is also a defect: order its removal. Do not improve, extend or beautify. Where the specification is silent, the simplest choice wins, and it goes into "decisions". You are done only when every sentence of the specification matches what you saw.

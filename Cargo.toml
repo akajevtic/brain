@@ -1,0 +1,49 @@
+[package]
+name = "brain"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+default-run = "brain"
+
+[build-dependencies]
+slint-build = "1.19"
+
+[dependencies]
+# unstable-winit-030: needed to drag the window that has no title bar.
+slint = { version = "1.19", features = ["unstable-winit-030"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tray-icon = "0.26.1"
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_DataExchange",
+    "Win32_System_JobObjects",
+    "Win32_System_Ole",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+    "Win32_System_Variant",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[[test]]
+name = "loop"
+harness = false # the test program also plays the engine
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+panic = "abort"
+strip = true

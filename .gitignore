@@ -1,0 +1,5 @@
+target/
+*.log
+/*.exe
+/*.zip
+/config.json
